@@ -1,56 +1,94 @@
-# Sticky
+# Sticky — Your Ideas, Your Space.
 
-Sticky — нативное desktop-приложение с отдельным окном Windows. Проекты, стикеры и рисунки сохраняются локально в SQLite. В настройках доступны три стиля интерфейса: Minimalist, Luma Glass и Terminal Workspace. По умолчанию используется Minimalist; сохранённый выбор Material 3 автоматически переносится в Minimalist. Все три стиля поддерживают светлую и тёмную темы.
+**Sticky is a native Windows desktop application designed to help you organize ideas, manage projects, and collaborate through an infinite, interactive canvas.**
 
-## Запуск
+It transforms the way you work with information by bringing notes, drawings, images, connections, and discussions together in one flexible workspace. Instead of organizing everything into rigid documents and folders, Sticky gives you a visual environment where ideas can take shape naturally.
 
-Готовый исполняемый файл: `Sticky.exe`.
+## An Infinite Workspace
 
-Для сборки из исходников нужны Rust, Cargo, Windows SDK с `rc.exe` и Strawberry Perl (SQLCipher собирает встроенный OpenSSL):
+Every project in Sticky has its own canvas — a space where you can freely create, arrange, and connect your ideas.
 
-```powershell
-cargo run
-cargo build --release
-```
+- Create and organize sticky notes across an infinite canvas.
+- Add drawings, images, shapes, and directional connections.
+- Move, resize, group, copy, and arrange multiple notes.
+- Write and format text directly inside notes.
+- Add comments and discussions to individual notes.
+- Navigate your workspace using smooth panning, zooming, and a minimap.
+- Search through note titles and content.
+- Undo and redo actions whenever you need to.
 
-Файл после release-сборки появится в `target\release\sticky.exe`. При первом запуске создай пароль: он шифрует локальную базу и запрашивается до открытия dashboard при каждом запуске. Для существующей незашифрованной базы первое успешное открытие автоматически выполнит миграцию с сохранением данных. Тот же пароль по-прежнему используется для входа в локальные доски. Пароль комнаты для сетевого доступа — отдельная настройка, общий доступ включается кнопкой Share.
+Your workspace is not limited by predefined layouts. You decide how your ideas are organized.
 
-## Установка
+## Three Distinct Interface Styles
 
-Готовый установщик `dist\Sticky-Setup-0.8.1.exe` устанавливает приложение только для текущего пользователя в `%LOCALAPPDATA%\Programs\Sticky` и создаёт ярлык в меню «Пуск». Ярлык на рабочем столе можно выбрать при установке. Данные приложения в `%LOCALAPPDATA%\Sticky` не удаляются при обновлении или удалении Sticky.
+Sticky offers three different visual experiences, each designed around a different approach to productivity.
 
-Чтобы локально пересобрать release-файл и установщик, установи Rust, Windows SDK, Strawberry Perl и Inno Setup 6, затем выполни из корня проекта:
+**Minimalist**
 
-```powershell
-.\installer\build-installer.ps1
-```
+A clean and focused interface with neutral surfaces, subtle highlights, compact navigation, and modern typography. Designed to keep your attention on your work.
 
-Скрипт обновит корневой `Sticky.exe` и создаст установщик в `dist`. Публикация на GitHub не выполняется.
+**Luma Glass**
 
-## Возможности
+A visual style built around translucent surfaces, soft depth, background blur, and subtle light effects. Its floating panels create a layered desktop experience.
 
-- В Minimalist Dashboard встречает приветствием, предлагает создать доску или подключиться к комнате и показывает реальные проекты раздельными карточками. Под названием доступны действия, а стрелка открывает название и редактируемое поле основной идеи или задачи. В Terminal Workspace проекты представлены плотным монохромным списком с избранным, недавними досками и текстовыми командами.
-- Рабочая стена занимает основную площадь окна и остаётся свободным бесконечным холстом, а не большой карточкой. Перетаскивай пустое место, чтобы двигать стену под закреплёнными на ней стикерами, а сами заметки — за фон карточки; текстовые поля остаются для редактирования. Многослойная тень и тонкий блик по краю помогают листкам выглядеть как настоящая бумага. Выбирай заметки кликом, добавляй к выделению через `Ctrl`/`Shift` + клик, перемещай группу вместе и меняй размер угловыми маркерами. Заблокированные заметки не перемещаются и не масштабируются.
-- При открытии доски поверх dashboard появляется компактное окно пароля. Оба стиля используют сдержанную обратную связь без shimmer. Один пароль защищает все локальные проекты; база зашифрована SQLCipher, а пароль проверяется через Argon2. В настройках можно вручную сохранить зашифрованную резервную копию. Текстовый экспорт группирует заметки по группе и сохраняет порядок по их положению на доске. Доска остаётся локальной, пока не нажать Share. Кнопка остановки общего доступа отключает LAN/Radmin без перезапуска приложения; кнопка с домиком рядом с экспортом возвращает в рабочее пространство.
-- Все стили сохраняют боковую навигацию, верхнюю панель проекта, холст, инструменты, инспектор со вкладками «Свойства» и «Слои», масштаб и мини-карту. Terminal использует монохромную палитру, моноширинный шрифт, квадратные контролы и стикеры. Minimalist отличается sans-serif типографикой, компактной навигацией и тонкими бликами по верхнему краю заметок и кнопок. Luma Glass использует полупрозрачные поверхности и мягкую глубину; плавающие панели холста размывают и слегка преломляют видимое под ними содержимое, а блик реагирует на положение курсора. Заметки сохраняют собственные цвета и не используют размытие. Эффект можно отключить в Settings. В нижней части боковой панели находятся Settings и More; переключение стиля и темы доступно в Settings.
-- Тёмная тема включена по умолчанию; переключатель показывает целевую тему. В Minimalist используется почти чёрный фон с мягкими нейтральными поверхностями и ненавязчивыми разделителями. В Terminal используются чёрно-белый интерфейс и минимальные анимации.
-- Быстрые инструменты собраны в компактную плавающую панель у верхнего края холста: добавление текста и заметок, отдельная круглая фигура, кисть, ластик для отдельных частей рисунка на стене, соединение двух заметок направленной стрелкой, фото и панорамирование; стрелки также можно рисовать внутри заметок. Сетку стены можно скрыть, а вид — центрировать.
-- Несколько выбранных заметок можно копировать и вставлять через `Ctrl+C` / `Ctrl+V`; связи между скопированными заметками сохраняются. `Ctrl+Z` отменяет последнее действие, `Ctrl+Y` повторяет его. В верхней панели доступны кнопки отмены/повтора, поиск по заголовку и тексту, а также индикатор несохранённого ввода.
-- У каждой заметки есть обсуждение. Непрочитанные комментарии учитываются отдельно для автора и отмечаются счётчиком только у выбранного или перемещаемого стикера; после открытия обсуждения счётчик скрывается.
-- PNG экспорт доступен из меню `⋯`: можно сохранить всю доску с автоматическим масштабированием либо только выбранные заметки и соединяющие их линии.
-- Перемещение холста левой кнопкой мыши по пустому месту, режимом «рука», `Shift` + перетаскивание или средней кнопкой мыши; после отпускания холст продолжает плавно двигаться по инерции, а стикеры остаются закреплёнными на своих координатах стены. При перетаскивании карточки слегка вытягиваются и покачиваются, а при отпускании дают плавную упругую отдачу. Есть анимированный вход в проект, плавное масштабирование и появление заметок.
-- Фото добавляется на стикер кнопкой с пиктограммой изображения; оно уменьшается для хранения и сохраняется в SQLite вместе с проектом.
-- Рисование свободной рукой доступно как на стене, так и внутри стикера; ластик удаляет затронутые фрагменты настенного рисунка. Линии на стикерах сохраняются в проекте и синхронизируются по локальной сети.
-- Выделенный текст можно перемещать мышью внутри заметки, а в разделе «Стиль текста» — делать жирным, подчёркивать и выделять цветом. Увеличенный редактор заметки открывается на фоне её цвета; форматирование и стрелки сохраняются в проекте и синхронизируются.
-- Minimalist использует нейтральные кнопки с небольшим радиусом, статичными световыми бликами и Segoe UI Windows. Terminal использует квадратные контролы и Cascadia Mono, если он доступен в Windows, иначе — встроенный моноширинный шрифт.
-- Стартовая заставка с анимацией загрузки; поле пароля поддерживает показ/скрытие и выводит ошибки рядом с вводом.
-- История действий текущего запуска — открыть клавишей `H`.
-- Совместный доступ: кнопка Share запускает защищённую комнату с текущей доской; API ограничивает доступ к другим проектам. Устройства ищутся через mDNS или подключаются по IPv4-адресу, в том числе через Radmin VPN. Кнопка «Остановить доступ» закрывает сетевой сервер и mDNS-публикацию. При включённом Radmin VPN его адрес предпочитается для показа и объявления сервера; изменения передаются по WebSocket.
+**Terminal Workspace**
 
-По умолчанию сетевой сервер закрыт. Включайте совместный доступ только в доверенной локальной сети.
+A monochromatic interface inspired by developer tools and command-line environments. It features monospace typography, square controls, compact project lists, and a minimal visual language.
 
-Обзор проектов доступен через боковую навигацию. Содержимое досок и локальные проекты хранятся в зашифрованной SQLite-базе; участники комнаты получают доступ только к опубликованной доске. Сетевой обмен Sticky остаётся HTTP: пароль комнаты ограничивает доступ, но сам по себе не шифрует трафик. Radmin VPN защищает свой туннель; для обычной LAN-сети используйте доверенное окружение.
+All three styles support light and dark themes, allowing you to choose the environment that feels right.
 
-## Хранение данных
+## Local-First by Design
 
-База `sticky.sqlite3` находится в `%LOCALAPPDATA%\\Sticky`. Переменная `STICKY_DATA_DIR` позволяет выбрать другую папку. Sticky запрашивает пароль при каждом запуске; без него содержимое базы и созданных в приложении резервных копий восстановить нельзя. Только несекретные настройки оформления (стиль и светлая/тёмная тема) хранятся рядом в `ui-preferences.json`, чтобы применяться ещё до разблокировки базы. Кнопка «Создать резервную копию» в меню настроек открывает диалог сохранения; копия зашифрована тем же паролем. Для ручного восстановления закрой Sticky, сохрани текущий `sticky.sqlite3` отдельно, скопируй резервную копию в папку данных под именем `sticky.sqlite3` и открой приложение с тем же паролем.
+Your projects belong to you.
+
+Sticky stores its data locally using SQLite, with database encryption powered by SQLCipher. Your workspace is protected by a master password, which is verified using Argon2.
+
+Privacy-oriented features include:
+
+- Encrypted local project storage.
+- Password-protected access to your workspace.
+- Encrypted database backups.
+- Local project management without requiring a cloud account.
+- Persistent user data across application updates and uninstallation.
+
+Your projects remain on your device unless you explicitly choose to share a board.
+
+## Collaboration and Sharing
+
+Sticky also supports real-time collaboration over a local network.
+
+You can share an individual board, allowing other devices to connect to its workspace. Devices can be discovered through mDNS or connected directly using an IPv4 address. Radmin VPN can also be used for connections between remote devices.
+
+Changes are synchronized through WebSocket communication, including notes, drawings, formatting, and other supported board content.
+
+Sharing is disabled by default and can be stopped at any time.
+
+## Export and Data Management
+
+Your work should never be trapped inside one application.
+
+Sticky provides several ways to preserve and share your projects:
+
+- Export entire boards or selected content as PNG images.
+- Export note content as structured text.
+- Create encrypted database backups.
+- Restore projects from existing backups.
+- Preserve project data independently of application updates.
+
+## Built for Windows
+
+Sticky is a native Windows desktop application developed in Rust. It combines local data storage, an interactive workspace, customizable interface styles, and desktop-native interactions into one application.
+
+From its animated startup screen to its canvas interactions, Sticky is designed to feel like a cohesive desktop product rather than a web page inside a window.
+
+## The Idea Behind Sticky
+
+Sticky is built around a simple principle:
+
+**Ideas should have room to grow.**
+
+Whether you are planning a project, collecting references, writing down thoughts, drawing concepts, or working with other people, Sticky gives you a flexible space to bring everything together.
+
+No rigid structure. No unnecessary complexity. Just your ideas, organized your way.
+
+**Sticky — Make Space for Ideas.**
